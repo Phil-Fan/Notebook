@@ -55,6 +55,7 @@
 
 - **论文**：[OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246)
 - **参数**：7B（Llama-2 7B + SigLIP + DINOv2）
+- **动作输出**：将连续动作离散化为 token，用 VLM 自回归预测后再解码
 - **预训练数据**：970k 轨迹（Open X-Embodiment）
 - **许可**：Apache 2.0，模型/代码/数据全开源
 - **亮点**：支持 LoRA 高效微调，29 任务 zero-shot 平均成功率高于 RT-2-X 和 Octo
@@ -89,6 +90,23 @@
 - **HuggingFace**：[robotics-diffusion-transformer/rdt-1b](https://huggingface.co/robotics-diffusion-transformer/rdt-1b)
 
 <iframe src="https://arxiv.org/abs/2410.07864" width="100%" height="500px" style="border:1px solid #ddd;border-radius:4px;" allowfullscreen></iframe>
+
+
+---
+
+## LingBot-VLA 2.0（蚂蚁灵波，2025）
+
+面向多机器人平台的基础 VLA：在预训练 VLM 上增加 Flow Matching Action Expert，并用统一动作空间容纳不同构型，再以 MoE 扩展动作模块容量、以 Dual-Query Distillation 补充时空表征监督。
+
+- **论文**：[From Foundation to Application: Improving VLA Models in Practice](https://github.com/Robbyant/lingbot-vla-v2)（官方仓库与技术报告）
+- **参数**：约 6B；公开基础权重为 `lingbot-vla-v2-6b`
+- **动作生成**：Flow Matching 连续动作块；官方配置对真实机器人和 RoboTwin 分别提供 MSE / L1 等损失选项
+- **统一动作空间**：55 维，覆盖双臂关节 / 末端、夹爪、灵巧手、腰部、头部和底盘等字段，缺失部分用 padding 与 mask 处理
+- **结构要点**：Understanding Expert + Action Expert（Sparse MoE，含 Shared Expert 与 Routed Experts）+ Current / Future Query 蒸馏（LingBot-Depth 与 DINO-Video）
+- **预训练数据**：论文报告约 60,000 小时（约 50,000 小时机器人轨迹 + 10,000 小时人类第一视角视频，由更大规模候选数据过滤得到）
+- **代码 / 权重**：[github.com/Robbyant/lingbot-vla-v2](https://github.com/Robbyant/lingbot-vla-v2)、[HuggingFace robbyant/lingbot-vla-v2-6b](https://huggingface.co/robbyant/lingbot-vla-v2-6b)
+
+MoE、55 维映射、蒸馏公式和完整训练 / 推理流程见专页 [LingBot-VLA 2.0](./lingbot-vla.md)，自测见 [结构图与自测](./review.md)。
 
 ---
 
@@ -143,11 +161,13 @@
 | Octo | 27-93M | 1-10 Hz | MIT | 是 | 通用操作 |
 | OpenVLA | 7B | 1-5 Hz | Apache 2.0 | 是 | 通用操作 |
 | π0 | 3B | 10-50 Hz | 部分 | 是 | 精细操作 |
+| LingBot-VLA 2.0 | ~6B | — | 权重与代码开源 | 是 | 多机器人操作 |
 | RDT-1B | 1.2B | ~381 Hz | MIT | 是 | 双臂操作 |
 | Helix | 7B+80M | 200 Hz | 否 | 人形 | 全身控制 |
 | GR00T N1 | — | — | 开源 | 人形 | 全身控制 |
 
 ## Acknowledgement
 
+- LingBot-VLA 相关摘要整理自 [Phil-Fan/poco-vla](https://github.com/Phil-Fan/poco-vla) 的学习笔记，并对照官方仓库。
 - [Awesome-VLA-Papers](https://github.com/Psi-Robot/Awesome-VLA-Papers)
 - [VLA Survey (2025)](https://vla-survey.github.io/)
