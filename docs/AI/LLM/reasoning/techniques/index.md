@@ -4,7 +4,7 @@
 
 | 笔记 | 内容 |
 |------|------|
-| [KV Cache](kv-cache.md) | KV Cache 的原理、显存占用与动态性 |
+| [KV Cache](kv-cache.md) | KV Cache 的原理、显存占用、动态性，以及选择 / 驱逐 / 压缩 / 量化 |
 | [Paged Attention](paged-attention.md) | 分页 KV Cache：碎片、共享与按块写入 |
 | [Flash Attention](flash-attention.md) | IO-aware 的精确注意力实现 |
 | [架构调度](scheduling.md) | Prefix Caching、Continuous Batching、PD 分离 |
